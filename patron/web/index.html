@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hospital Monitoring - Adapter + Bridge</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="hero">
+        <div>
+          <h1>Hospital Monitoring</h1>
+          <p>Adapter + Bridge patterns applied to medical device integration.</p>
+        </div>
+        <div class="status">
+          <div class="status-card">
+            <span class="label">Connection</span>
+            <span id="connectionStatus" class="value">--</span>
+          </div>
+          <div class="status-card">
+            <span class="label">Policy</span>
+            <span id="policyStatus" class="value">--</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="card">
+          <div class="card-header">
+            <h2>Devices</h2>
+            <button id="refreshDevices" class="ghost">Refresh</button>
+          </div>
+          <table class="device-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Type</th>
+                <th>Patient</th>
+                <th>Device</th>
+              </tr>
+            </thead>
+            <tbody id="deviceTable"></tbody>
+          </table>
+        </section>
+
+        <section class="stack">
+          <div class="card">
+            <div class="card-header">
+              <h2>Console Control</h2>
+            </div>
+            <div class="controls">
+              <div class="control-row">
+                <label>Console</label>
+                <select id="consoleSelect">
+                  <option value="NURSE">Nurse Station Console</option>
+                  <option value="ICU">ICU Console</option>
+                </select>
+              </div>
+              <div class="control-row">
+                <label>Connection</label>
+                <select id="connectionSelect">
+                  <option value="WIRED">Wired LAN</option>
+                  <option value="WIFI">Hospital WiFi</option>
+                  <option value="BLUETOOTH">Bluetooth LE</option>
+                </select>
+              </div>
+              <div class="button-row">
+                <button id="applyConfig" class="primary">Apply Configuration</button>
+                <button id="toggleConnection" class="secondary">Connect / Disconnect</button>
+              </div>
+              <div class="button-row">
+                <button id="monitorSelected">Monitor Selected</button>
+                <button id="monitorAll">Monitor All</button>
+              </div>
+              <div class="auto-row">
+                <label>Auto Monitor</label>
+                <input id="autoCycles" type="number" min="1" max="20" value="3" />
+                <label>Interval (s)</label>
+                <input id="autoInterval" type="number" min="1" max="10" value="2" />
+                <button id="autoToggle" class="ghost">Start</button>
+                <span id="autoStatus" class="muted">Idle</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Live Readings</h2>
+              <button id="clearLog" class="ghost">Clear</button>
+            </div>
+            <div id="log" class="log"></div>
+          </div>
+        </section>
+      </main>
+
+      <section class="card alerts-card">
+        <div class="card-header">
+          <h2>Alerts</h2>
+          <button id="refreshAlerts" class="ghost">Refresh</button>
+        </div>
+        <div id="alerts" class="alerts"></div>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
